@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101824">
+  <title>Letterstorm — Hold your word</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/words.js"></script>
+  <script defer src="src/tiles.js"></script>
+  <script defer src="src/rounds.js"></script>
+  <script defer src="src/main.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="#" aria-label="Letterstorm">LETTER<span>STORM</span><i aria-hidden="true">≋</i></a>
+      <span class="edition">A SMALL GAME ABOUT HOLDING ON</span>
+    </header>
+
+    <section id="start-screen" aria-labelledby="start-title">
+      <div class="start-grid">
+        <div class="hero">
+          <p class="eyebrow">THE FORECAST: SCATTERED LETTERS</p>
+          <h1 id="start-title">Hold<br>your <em>word.</em></h1>
+          <p class="intro">Find the word. Pin your progress.<br>Outsmart the next gust.</p>
+          <div class="demo-tiles" aria-hidden="true">
+            <span class="tile tilted">S</span><span class="tile pinned">T<small>PIN</small></span><span class="tile">O</span><span class="tile tilted">R</span><span class="tile">M</span>
+          </div>
+          <button id="start-button" class="primary">Step into the storm <span aria-hidden="true">↗</span></button>
+          <p class="quiet">10 words · 30 seconds each · keyboard or mouse</p>
+        </div>
+        <aside class="rules-card" aria-labelledby="rules-title">
+          <p class="eyebrow">YOUR FIELD GUIDE</p>
+          <h2 id="rules-title">Words don't sit still.</h2>
+          <ol class="rules">
+            <li><strong>Read the clue. Build the word.</strong><span>Click letters in the bank or type A–Z. Each letter fills the first empty answer slot. A correct word scores immediately.</span></li>
+            <li><strong>Click a placed letter to pin it.</strong><span>Pinned letters stay in their exact slots, even if wrong. Click again to unpin. Backspace or Undo returns the last unpinned answer letter.</span></li>
+            <li><strong>Every 6 seconds, the wind hits.</strong><span>All unpinned answer letters blow back into the bank. The bank shuffles; your pinned letters hold on.</span></li>
+            <li><strong>Beat the 30-second clock.</strong><span>Run out of time and the answer is revealed. Play 10 rounds, then review every word.</span></li>
+          </ol>
+          <div class="score-note"><strong>THE SCORE</strong><p>40 + 5 × word length + whole seconds left.<br>Consecutive wins add +10 per extra win: +0, +10, +20… A miss resets the streak.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="play-screen" hidden aria-labelledby="clue">
+      <div class="play-topline">
+        <p class="eyebrow" id="round-label">ROUND 01 / 10</p>
+        <div class="hud"><span>SCORE <strong id="score">0</strong></span><span>STREAK <strong id="streak">0</strong></span></div>
+      </div>
+      <div class="clock-head"><span>TIME LEFT <strong id="seconds">30s</strong></span><span id="wind-clock">Gust in 6.0s</span></div>
+      <div id="time-meter" class="time-track" role="progressbar" aria-label="Time left" aria-valuemin="0" aria-valuemax="30" aria-valuenow="30"><div id="time-fill"></div></div>
+      <div id="board" class="board">
+        <div class="clue-header"><span class="eyebrow">FOLLOW THE CLUE</span><span id="word-length" class="quiet"></span></div>
+        <h2 id="clue"></h2>
+        <div class="row-heading"><span>YOUR WORD</span><span id="pin-count">0 pins · click to pin / unpin</span></div>
+        <div id="answer" class="tile-row answer-row" aria-label="Your answer"></div>
+        <div class="row-heading"><span>LETTER BANK</span><span>Click letters or type A–Z</span></div>
+        <div id="bank" class="tile-row bank-row" aria-label="Available letters"></div>
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        <p id="score-breakdown" class="score-breakdown"></p>
+        <div class="board-actions"><button id="undo-button" class="secondary">↶ Undo letter <kbd>⌫</kbd></button><button id="next-button" class="primary" hidden>Next round →</button></div>
+      </div>
+      <p class="play-hint">Every 6s: loose letters blow back to the bank. Gold pins stay put. Backspace undoes; Enter advances a finished round.</p>
+    </section>
+
+    <section id="end-screen" hidden aria-labelledby="end-title">
+      <p class="eyebrow">THE STORM HAS PASSED</p>
+      <div class="end-heading"><h1 id="end-title">Word weathered.</h1><button id="replay-button" class="primary">Play another storm ↗</button></div>
+      <div class="end-stats"><div><span>TOTAL SCORE</span><strong id="final-score">0</strong></div><div><span>BEST STREAK</span><strong id="best-streak">0</strong></div><div><span>WORDS SOLVED</span><strong id="solved-count">0 / 10</strong></div></div>
+      <h2 class="review-title">Your ten-word forecast</h2>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Round</th><th scope="col">Word & clue</th><th scope="col">Result</th><th scope="col">Points</th></tr></thead><tbody id="results"></tbody></table></div>
+    </section>
+    <footer>NO DOWNLOADS. JUST LETTERS, PINS & A LITTLE WEATHER.</footer>
+  </main>
+</body>
+</html>
